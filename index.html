@@ -238,6 +238,9 @@
   .app-pergunta small{color:var(--sub);font-size:11px;}
   /* O formulário de interesse */
   [hidden]{display:none!important;}
+  .cartao .sem-cartao{margin-top:12px;text-align:center;font-size:13px;color:var(--sub);}
+  .hero .gratis{margin-top:16px;font-size:14px;color:var(--sub);}
+  .hero .gratis b{color:var(--ouro);}
   .formulario{margin:40px auto 0;max-width:440px;background:var(--cartao);border:1px solid rgba(223,167,58,.35);border-radius:24px;padding:28px;display:grid;gap:16px;}
   .formulario label{display:grid;gap:8px;font:600 14px "Poppins",sans-serif;}
   .formulario input{font:400 16px "Archivo",sans-serif;color:var(--tinta);background:#14100d;border:1px solid var(--linha);border-radius:12px;padding:14px 16px;outline:none;}
@@ -268,9 +271,10 @@
       <h1>Acordou,<br /><span class="ouro">abriu a agenda.</span></h1>
       <p class="sub">Seu cliente marca o corte sozinho pelo link. Você só corta.</p>
       <div class="acoes">
-        <a class="botao conversa" href="#comecar">Quero o Marcaí</a>
+        <a class="botao js-teste" href="#comecar">Testar grátis por 14 dias</a>
         <a class="t" href="#como">Como funciona ↓</a>
       </div>
+      <p class="gratis"><b>14 dias grátis</b>, sem cartão. Depois, R$ 60/mês até 2 barbeiros.</p>
     </div>
 
     <div class="celular" aria-hidden="true">
@@ -478,7 +482,8 @@
         <li>Quanto cada barbeiro fez no mês</li>
         <li>Sua logo e suas cores</li>
       </ul>
-      <a class="botao conversa" href="#comecar">Quero o Marcaí</a>
+      <a class="botao js-teste" href="#comecar">Testar grátis por 14 dias</a>
+      <p class="sem-cartao">14 dias grátis, sem cartão. Só paga se continuar.</p>
     </div>
   </section>
   <!-- O formulário: vira um WhatsApp para o José (servidor.mjs, /interesse).
@@ -486,8 +491,8 @@
   <section id="comecar" class="escura">
     <div class="caixa bloco">
       <p class="sobre">Sua nova rotina começa aqui</p>
-      <h2 class="centro">Quer o Marcaí na sua barbearia?</h2>
-      <p class="sub centro estreito">Deixa seu nome e WhatsApp. A gente te chama e configura tudo junto com você.</p>
+      <h2 class="centro">Teste grátis por 14 dias</h2>
+      <p class="sub centro estreito">Deixa seu nome e WhatsApp. A gente te chama e configura tudo junto com você. Sem cartão.</p>
       <form class="formulario" id="formulario" method="post" action="/interesse" novalidate>
         <label>Seu nome
           <input name="nome" required minlength="2" maxlength="60" autocomplete="name" placeholder="Como você se chama?" />
@@ -499,7 +504,7 @@
         <label class="isca" aria-hidden="true">Site
           <input name="site" tabindex="-1" autocomplete="off" />
         </label>
-        <button class="botao" type="submit">Quero que me chamem</button>
+        <button class="botao" type="submit">Quero testar grátis</button>
         <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
         <p class="miudo">Seu número só é usado para falar com você sobre o Marcaí.</p>
       </form>
@@ -516,11 +521,25 @@
   <div class="caixa rodape">
     <img src="landing/logo-barbearia.svg" alt="Marcaí" />
     <span>© 2026 Marcaí. Sua barbearia no controle.</span>
-    <a class="conversa" href="#comecar">Quero o Marcaí</a>
+    <a class="js-teste" href="#comecar">Testar grátis por 14 dias</a>
   </div>
 </footer>
 
 <script>
+  // WhatsApp de vendas do José. Os botões de teste grátis abrem a conversa
+  // já pedindo os 14 dias; ele cria a casa à mão, paga por 14 dias.
+  var VENDAS = '5511951165591';
+  var TESTE = 'Olá! Quero testar o Marcaí grátis por 14 dias na minha barbearia.';
+  function linkZap(texto) { return 'https://wa.me/' + VENDAS + '?text=' + encodeURIComponent(texto); }
+  document.querySelectorAll('.js-teste').forEach(function (a) {
+    a.href = linkZap(TESTE); a.target = '_blank'; a.rel = 'noopener';
+  });
+  // Sem o servidor do /interesse (o www ainda é GitHub Pages, que responde
+  // 405 ao POST), o formulário não pode se perder: abre o WhatsApp com os dados.
+  function porWhatsapp(nome, zap) {
+    location.href = linkZap('Olá! Sou ' + nome + ' e quero testar o Marcaí grátis por 14 dias. Meu WhatsApp: ' + zap);
+  }
+
   // O formulário de interesse. Com JavaScript, posta sem sair da página;
   // sem ele, o servidor devolve para cá com ?enviado=1 ou ?erro=.
   (function () {
@@ -549,9 +568,10 @@
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
           if (d.ok) return pronto();
-          aviso.textContent = d.erro || 'Não deu para enviar agora. Tenta de novo em instantes.';
+          if (d.erro) { aviso.textContent = d.erro; return; }
+          porWhatsapp(nome, form.whatsapp.value.trim());
         })
-        .catch(function () { aviso.textContent = 'Sem conexão. Tenta de novo.'; })
+        .catch(function () { porWhatsapp(nome, form.whatsapp.value.trim()); })
         .then(function () { botao.disabled = false; });
     });
   })();
