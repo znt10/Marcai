@@ -173,6 +173,13 @@
   .pulsa{animation:pulsa 1.6s ease-in-out infinite;}
   @keyframes pulsa{50%{transform:scale(1.03);}}
   @media(prefers-reduced-motion:reduce){.pulsa{animation:none;}}
+  .botao-zap{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border-radius:12px;
+    background:#16a34a;border-bottom:4px solid #166534!important;color:#fff!important;text-align:center!important;font:700 15px "Poppins",sans-serif!important;
+    animation:zap-chama 3s ease-in-out infinite;}
+  .botao-zap svg{width:20px;height:20px;fill:currentColor;flex:none;}
+  @keyframes zap-chama{0%,12%,100%{transform:scale(1);}6%{transform:scale(1.04);}}
+  @media(prefers-reduced-motion:reduce){.botao-zap{animation:none;}}
+  .app-pergunta b{font-size:18px!important;}
   .zap{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:12px;line-height:1.45;}
   .zap small{display:block;text-align:right;color:rgba(233,237,239,.6);font-size:10px;margin-top:4px;}
   .app-topo{display:flex;align-items:center;gap:10px;font:700 16px "Poppins",sans-serif;}
@@ -378,7 +385,14 @@
         <!-- 3. Tá marcado -->
         <div class="demo-tela" data-tela="marcado" hidden>
           <div class="app-topo"><img src="landing/poste.svg" alt="" />Barbearia do Zé</div>
-          <p class="app-titulo" id="d-titulo">Tá marcado.</p>
+          <p class="app-titulo" id="d-titulo">Está quase lá.</p>
+          <!-- Como no app (Confirmado.tsx, 19/11): o pedido do WhatsApp vem ACIMA do cupom -->
+          <div class="app-pergunta" id="d-pergunta">
+            <b>Receba a confirmação e o lembrete no WhatsApp</b>
+            <small>Falta 1 toque: sem ele, não chega nada no seu WhatsApp.</small>
+            <button type="button" class="botao-zap" id="d-sim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg>Confirmar no WhatsApp</button>
+            <small>No app, a mensagem já vai pronta. Aqui é só um teste: nada é enviado.</small>
+          </div>
           <div class="cupom">
             <p class="app-rotulo" id="d-data"></p>
             <p class="cupom-hora mono" id="d-hora"></p>
@@ -386,13 +400,8 @@
             <p id="d-resumo"></p>
             <small>Rua das Flores, 120</small>
           </div>
-          <div class="app-pergunta" id="d-pergunta">
-            <b>Quer receber a confirmação e o lembrete no WhatsApp?</b>
-            <button type="button" class="app-botao pulsa" id="d-sim">Sim, quero no WhatsApp</button>
-            <small>Abre o WhatsApp com a mensagem pronta. É só enviar.</small>
-          </div>
           <div class="demo-tela-parte" id="d-lembrete" hidden>
-            <p class="app-legenda">Uma hora antes, chega assim:</p>
+            <p class="app-nota esq">Lembrete ligado ✓ · uma hora antes, chega assim:</p>
             <div class="zap"><span id="d-zap-texto"></span><small id="d-zap-hora"></small></div>
           </div>
         </div>
@@ -657,7 +666,8 @@
       var nome = $('d-nome').value.trim().split(/\s+/)[0];
       nome = nome.charAt(0).toUpperCase() + nome.slice(1);
       var d = escolha.dia;
-      $('d-titulo').textContent = 'Tá marcado, ' + nome + '.';
+      escolha.nome = nome;
+      $('d-titulo').textContent = 'Está quase lá, ' + nome + '.';
       $('d-data').textContent = SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()];
       $('d-hora').textContent = escolha.hora;
       $('d-resumo').textContent = escolha.servico + ' com Zé · ' + escolha.preco;
@@ -666,11 +676,12 @@
         escolha.servico + ' às ' + escolha.hora + '. Caso não possa ir, chama a gente.';
       $('d-zap-hora').textContent = String(+p[0] - 1).padStart(2, '0') + ':' + p[1];
       mostrar('marcado');
-      passo('✓', 'Pronto! Veja o lembrete');
+      passo('✓', 'Toque em Confirmar no WhatsApp');
     };
     $('d-sim').onclick = function () {
       $('d-pergunta').hidden = true;
       $('d-lembrete').hidden = false;
+      $('d-titulo').textContent = 'Tá marcado, ' + escolha.nome + '.';
       passo('✓', 'É isso que o seu cliente vê');
     };
 
