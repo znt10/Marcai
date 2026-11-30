@@ -149,20 +149,32 @@
   .lista{margin-top:28px;display:grid;gap:14px;}
   .lista li{display:flex;align-items:center;gap:12px;font-size:16px;}
   .tutorial{width:100%;max-width:340px;margin:0 auto;}
-  .trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:32px;}
-  .trilho::-webkit-scrollbar{display:none;}
-  .passo{flex:0 0 100%;scroll-snap-align:center;margin:0;}
-  .passo figcaption{margin-top:16px;text-align:center;font:600 15px "Poppins",sans-serif;}
-  .passo figcaption b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ouro);color:var(--no-ouro);font-size:12px;margin-right:6px;}
-  .controles{margin-top:18px;display:flex;align-items:center;justify-content:space-between;}
-  .seta{width:42px;height:42px;border-radius:12px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);font-size:18px;cursor:pointer;}
-  .seta:hover{border-color:var(--ouro);color:var(--ouro);}
-  .pontos{display:flex;gap:10px;}
-  .pontos span{width:8px;height:8px;border-radius:50%;background:rgba(244,239,228,.25);transition:all .2s;}
-  .pontos span.on{background:var(--ouro);width:22px;border-radius:4px;}
+  .teste-rotulo{margin-bottom:14px;text-align:center;font:600 15px "Poppins",sans-serif;color:var(--ouro);}
+  .demo-rodape{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .demo-passo{font:600 14px "Poppins",sans-serif;}
+  .demo-passo b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ouro);color:var(--no-ouro);font-size:12px;margin-right:6px;}
+  .recomecar{flex:none;border-radius:12px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);padding:10px 14px;font:600 13px "Poppins",sans-serif;cursor:pointer;}
+  .recomecar:hover{border-color:var(--ouro);color:var(--ouro);}
+  .tutorial .miudo{margin-top:10px;}
 
   /* A tela do app, copiada das telas reais do cliente (teste.usemarcai.online, 17/11/2026) */
   .app{height:540px;background:#0e0c0a;border:1px solid var(--linha);border-radius:32px;padding:20px 16px;display:flex;flex-direction:column;gap:10px;overflow:hidden;font-size:13px;}
+  .demo-tela{position:relative;margin:0 -6px;padding:0 6px 6px;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:none;}
+  .demo-tela::-webkit-scrollbar{display:none;}
+  .demo-tela>*{flex:none;}
+  .demo-tela-parte{display:flex;flex-direction:column;gap:10px;}
+  :where(.app) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;}
+  :where(.app) button:disabled{cursor:not-allowed;}
+  .app button:focus-visible{outline:2px solid #febc1a;outline-offset:2px;}
+  .app input{width:100%;font:400 16px "Archivo",sans-serif;color:var(--tinta);outline:none;}
+  .app input:focus{border-color:#febc1a;}
+  .app input::placeholder{color:rgba(244,239,228,.35);}
+  .app-botao:disabled{opacity:.4;}
+  .pulsa{animation:pulsa 1.6s ease-in-out infinite;}
+  @keyframes pulsa{50%{transform:scale(1.03);}}
+  @media(prefers-reduced-motion:reduce){.pulsa{animation:none;}}
+  .zap{background:#005c4b;color:#e9edef;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:12px;line-height:1.45;}
+  .zap small{display:block;text-align:right;color:rgba(233,237,239,.6);font-size:10px;margin-top:4px;}
   .app-topo{display:flex;align-items:center;gap:10px;font:700 16px "Poppins",sans-serif;}
   .app-topo img,.app-marca img{height:22px;}
   .app-marca{display:flex;align-items:center;gap:8px;font:700 15px "Poppins",sans-serif;padding-bottom:12px;border-bottom:1px solid var(--linha);}
@@ -189,20 +201,20 @@
   .app-dica{position:relative;background:#febc1a;color:#1b1612;border-radius:12px;padding:10px 12px;font:700 14px "Poppins",sans-serif;}
   .app-dica::after{content:"";position:absolute;left:28px;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#febc1a;}
   .app-chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:2px solid rgba(254,188,26,.7);border-radius:14px;}
-  .app-chips span{padding:8px 10px;border:1px solid var(--linha);border-radius:10px;background:#161310;font-size:11px;color:var(--sub);}
-  .app-chips b{display:block;font:600 12px "Poppins",sans-serif;color:var(--tinta);}
+  .app-chips button{padding:8px 10px;border:1px solid var(--linha);border-radius:10px;background:#161310;font-size:11px;color:var(--sub);}
+  .app-chips button b{display:block;font:600 12px "Poppins",sans-serif;color:var(--tinta);}
   .app-chips .marcada{border-color:#febc1a;color:#febc1a;}
   .app-dias2{display:flex;gap:6px;}
-  .app-dias2 span{padding:8px 10px;border-radius:999px;border:1px solid var(--linha);font:600 11px "Poppins",sans-serif;color:var(--sub);}
+  .app-dias2 button{padding:8px 10px;border-radius:999px;border:1px solid var(--linha);font:600 11px "Poppins",sans-serif;color:var(--sub);}
   .app-dias2 .marcada{background:#febc1a;border-color:#febc1a;color:#1b1612;}
   .app-horas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;border:2px solid rgba(254,188,26,.7);border-radius:14px;}
-  .app-horas span{padding:8px 0;text-align:center;border-radius:10px;border:1px solid var(--linha);background:#161310;font-size:12px;}
+  .app-horas button{padding:8px 0;text-align:center;border-radius:10px;border:1px solid var(--linha);background:#161310;font-size:12px;}
   .app-horas .marcada{background:#febc1a;border-color:#febc1a;color:#1b1612;font-weight:700;}
   .app-nota{color:var(--sub);font-size:11px;text-align:center;}
   .app-nota.esq{text-align:left;}
   .app-outro{color:#febc1a;font:600 12px "Poppins",sans-serif;}
   .app-legenda{color:var(--sub);font:600 12px "Poppins",sans-serif;margin-top:4px;}
-  .app-campo{padding:12px 14px;border:1px solid var(--linha);border-radius:12px;background:#181512;}
+  .app-campo{display:block;width:100%;padding:12px 14px;border:1px solid var(--linha);border-radius:12px;background:#181512;}
   .seta-dir{display:flex;justify-content:space-between;}
   .app-titulo{font:800 22px/1.15 "Poppins",sans-serif;margin-top:4px;}
   /* O cupom: a hora enorme, a serrilha e o serviço, como em Confirmado.tsx */
@@ -299,12 +311,12 @@
     </div>
   </section>
 
-  <!-- O tutorialzinho: as quatro telas que o cliente vê, uma de cada vez -->
+  <!-- A telinha de teste: o visitante marca um horário de mentira, como o cliente faria -->
   <section class="caixa bloco identidade">
     <div>
       <p class="sobre esq">A sua marca vem primeiro</p>
       <h2>Do seu jeito,<br />com a sua identidade.</h2>
-      <p class="sub">A página de marcar vira a vitrine da sua barbearia.</p>
+      <p class="sub">A página de marcar vira a vitrine da sua barbearia. Testa na telinha: é a mesma tela que o seu cliente vê.</p>
       <ul class="lista">
         <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/></svg>As cores da sua barbearia</li>
         <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-11 11"/></svg>Sua logo em destaque</li>
@@ -312,101 +324,85 @@
       </ul>
     </div>
 
-    <div class="tutorial" aria-roledescription="carrossel" aria-label="Como o cliente marca">
-      <div class="trilho" id="trilho">
+    <div class="tutorial" id="teste">
+      <p class="teste-rotulo">Teste você mesmo 👇</p>
+      <div class="app" aria-label="Demonstração: marque um horário de teste">
 
-        <figure class="passo">
-          <div class="app">
-            <div class="app-topo"><img src="landing/poste.svg" alt="" />Barbearia do Zé</div>
-            <div class="app-cartao centro-col">
-              <span class="foto logo">Sua logo</span>
-              <small>Rua das Flores, 120</small>
-              <p class="app-rotulo esq">Barbeiros</p>
-              <div class="app-barbeiro"><span class="foto">Sua foto</span><b>Zé</b></div>
-            </div>
-            <div class="app-botao grande">Marcar horário</div>
-            <p class="app-nota">ou chama no zap: (11) 98765-4321</p>
-            <div class="app-servico"><span>Corte <small class="mono">30min</small></span><i></i><em>R$ 35,00</em></div>
-            <div class="app-servico"><span>Barba <small class="mono">30min</small></span><i></i><em>R$ 25,00</em></div>
+        <!-- 1. A página da barbearia -->
+        <div class="demo-tela" data-tela="casa">
+          <div class="app-topo"><img src="landing/poste.svg" alt="" />Barbearia do Zé</div>
+          <div class="app-cartao centro-col">
+            <span class="foto logo">Sua logo</span>
+            <small>Rua das Flores, 120</small>
+            <p class="app-rotulo esq">Barbeiros</p>
+            <div class="app-barbeiro"><span class="foto">Sua foto</span><b>Zé</b></div>
           </div>
-          <figcaption><b>1</b> Sua barbearia</figcaption>
-        </figure>
+          <button type="button" class="app-botao grande pulsa" id="d-marcar">Marcar horário</button>
+          <p class="app-nota">ou chama no zap: (11) 98765-4321</p>
+          <div class="app-servico"><span>Corte <small class="mono">30min</small></span><i></i><em>R$ 35,00</em></div>
+          <div class="app-servico"><span>Barba <small class="mono">30min</small></span><i></i><em>R$ 25,00</em></div>
+        </div>
 
-        <figure class="passo">
-          <div class="app">
-            <div class="app-marca"><img src="landing/poste.svg" alt="" />Marcaí<span>Barbearia do Zé</span></div>
-            <p class="app-etapa"><span class="mono">01</span>Serviço</p>
-            <div class="app-dica">👇 Agora escolha o serviço</div>
-            <div class="app-chips">
-              <span><b>Corte</b>30min · R$ 35,00</span>
-              <span><b>Barba</b>30min · R$ 25,00</span>
-              <span class="marcada"><b>Corte e barba</b>45min · R$ 55,00</span>
-              <span><b>Pezinho</b>15min · R$ 15,00</span>
-              <span><b>Sobrancelha</b>15min · R$ 10,00</span>
-            </div>
-            <p class="app-etapa apagada"><span class="mono">02</span>Horário</p>
-            <p class="app-etapa apagada"><span class="mono">03</span>Seus dados</p>
+        <!-- 2. O /agendar: serviço, horário e dados numa página só -->
+        <div class="demo-tela" data-tela="agendar" hidden>
+          <div class="app-marca"><img src="landing/poste.svg" alt="" />Marcaí<span>Barbearia do Zé</span></div>
+          <p class="app-etapa"><span class="mono">01</span>Serviço</p>
+          <div class="app-dica" id="d-dica-servico">👇 Agora escolha o serviço</div>
+          <div class="app-chips" id="d-servicos">
+            <button type="button" data-nome="corte" data-preco="R$ 35,00"><b>Corte</b>30min · R$ 35,00</button>
+            <button type="button" data-nome="barba" data-preco="R$ 25,00"><b>Barba</b>30min · R$ 25,00</button>
+            <button type="button" data-nome="corte e barba" data-preco="R$ 55,00"><b>Corte e barba</b>45min · R$ 55,00</button>
+            <button type="button" data-nome="pezinho" data-preco="R$ 15,00"><b>Pezinho</b>15min · R$ 15,00</button>
+            <button type="button" data-nome="sobrancelha" data-preco="R$ 10,00"><b>Sobrancelha</b>15min · R$ 10,00</button>
           </div>
-          <figcaption><b>2</b> Escolha do serviço</figcaption>
-        </figure>
 
-        <figure class="passo">
-          <div class="app">
-            <div class="app-marca"><img src="landing/poste.svg" alt="" />Marcaí<span>Barbearia do Zé</span></div>
-            <p class="app-etapa"><span class="mono">02</span>Horário</p>
-            <div class="app-dias2"><span class="marcada">Hoje · qui 19 nov</span><span>Amanhã · sex 20</span></div>
-            <div class="app-dica">👇 Escolha um horário livre</div>
-            <div class="app-horas mono">
-              <span>13:30</span><span>14:00</span><span class="marcada">14:30</span><span>15:00</span>
-              <span>15:30</span><span>16:00</span><span>16:30</span><span>17:00</span>
-            </div>
+          <p class="app-etapa apagada" id="d-etapa-horario"><span class="mono">02</span>Horário</p>
+          <div class="demo-tela-parte" id="d-horario" hidden>
+            <div class="app-dias2" id="d-dias"></div>
+            <div class="app-dica" id="d-dica-hora">👇 Escolha um horário livre</div>
+            <div class="app-horas mono" id="d-horas"></div>
             <p class="app-nota esq">só aparece o que está livre</p>
-            <p class="app-outro">👇 Aqui você escolhe qualquer outro dia do mês</p>
-            <div class="app-campo seta-dir">Ver outro dia no calendário <span>›</span></div>
           </div>
-          <figcaption><b>3</b> Escolha do horário</figcaption>
-        </figure>
 
-        <figure class="passo">
-          <div class="app">
-            <div class="app-marca"><img src="landing/poste.svg" alt="" />Marcaí<span>Barbearia do Zé</span></div>
-            <p class="app-etapa"><span class="mono">03</span>Seus dados</p>
-            <p class="app-legenda">Nome</p>
-            <div class="app-campo">Rafael Souza</div>
-            <p class="app-legenda">WhatsApp</p>
-            <div class="app-campo">(11) 98765-4321</div>
-            <div class="app-botao">Confirmar horário</div>
+          <p class="app-etapa apagada" id="d-etapa-dados"><span class="mono">03</span>Seus dados</p>
+          <div class="demo-tela-parte" id="d-dados" hidden>
+            <label class="app-legenda" for="d-nome">Nome</label>
+            <input class="app-campo" id="d-nome" autocomplete="off" placeholder="Seu nome" maxlength="30" />
+            <label class="app-legenda" for="d-zap">WhatsApp</label>
+            <input class="app-campo" id="d-zap" inputmode="tel" autocomplete="off" placeholder="(11) 98765-4321" maxlength="15" />
+            <button type="button" class="app-botao" id="d-confirmar" disabled>Confirmar horário</button>
             <p class="app-nota">Depois de confirmar, você escolhe receber o lembrete no WhatsApp</p>
           </div>
-          <figcaption><b>4</b> Seus dados</figcaption>
-        </figure>
+        </div>
 
-        <figure class="passo">
-          <div class="app">
-            <div class="app-topo"><img src="landing/poste.svg" alt="" />Barbearia do Zé</div>
-            <p class="app-titulo">Tá marcado, Rafael.</p>
-            <div class="cupom">
-              <p class="app-rotulo">quinta-feira, 19 de novembro</p>
-              <p class="cupom-hora mono">14:30</p>
-              <div class="serrilha"></div>
-              <p>corte e barba com Zé · R$ 55,00</p>
-              <small>Rua das Flores, 120</small>
-            </div>
-            <div class="app-pergunta">
-              <b>Quer receber a confirmação e o lembrete no WhatsApp?</b>
-              <div class="app-botao">Sim, quero no WhatsApp</div>
-              <small>Abre o WhatsApp com a mensagem pronta. É só enviar.</small>
-            </div>
+        <!-- 3. Tá marcado -->
+        <div class="demo-tela" data-tela="marcado" hidden>
+          <div class="app-topo"><img src="landing/poste.svg" alt="" />Barbearia do Zé</div>
+          <p class="app-titulo" id="d-titulo">Tá marcado.</p>
+          <div class="cupom">
+            <p class="app-rotulo" id="d-data"></p>
+            <p class="cupom-hora mono" id="d-hora"></p>
+            <div class="serrilha"></div>
+            <p id="d-resumo"></p>
+            <small>Rua das Flores, 120</small>
           </div>
-          <figcaption><b>5</b> Horário marcado</figcaption>
-        </figure>
+          <div class="app-pergunta" id="d-pergunta">
+            <b>Quer receber a confirmação e o lembrete no WhatsApp?</b>
+            <button type="button" class="app-botao pulsa" id="d-sim">Sim, quero no WhatsApp</button>
+            <small>Abre o WhatsApp com a mensagem pronta. É só enviar.</small>
+          </div>
+          <div class="demo-tela-parte" id="d-lembrete" hidden>
+            <p class="app-legenda">Uma hora antes, chega assim:</p>
+            <div class="zap"><span id="d-zap-texto"></span><small id="d-zap-hora"></small></div>
+          </div>
+        </div>
 
       </div>
-      <div class="controles">
-        <button type="button" class="seta" id="antes" aria-label="Tela anterior">←</button>
-        <div class="pontos" id="pontos"><span class="on"></span><span></span><span></span><span></span><span></span></div>
-        <button type="button" class="seta" id="depois" aria-label="Próxima tela">→</button>
+      <div class="demo-rodape">
+        <p class="demo-passo" id="d-passo"></p>
+        <button type="button" class="recomecar" id="d-recomecar">Recomeçar</button>
       </div>
+      <p class="miudo">É só um teste: nada é marcado e nenhuma mensagem é enviada.</p>
     </div>
   </section>
 
@@ -551,19 +547,151 @@
     });
   })();
 
-  // O tutorial: setas e pontos andam pelas quatro telas.
+  // A telinha de teste: o visitante marca um horário de mentira.
+  // Tudo fica nesta página: não chama o servidor e não manda WhatsApp.
   (function () {
-    var trilho = document.getElementById('trilho');
-    if (!trilho) return;
-    var pontos = document.querySelectorAll('#pontos span');
-    function atual() { return Math.round(trilho.scrollLeft / trilho.clientWidth); }
-    function ir(i) { trilho.scrollTo({ left: i * trilho.clientWidth }); }
-    document.getElementById('antes').onclick = function () { ir(Math.max(0, atual() - 1)); };
-    document.getElementById('depois').onclick = function () { ir((atual() + 1) % pontos.length); };
-    trilho.addEventListener('scroll', function () {
-      var i = atual();
-      pontos.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    var raiz = document.getElementById('teste');
+    if (!raiz) return;
+    function $(id) { return document.getElementById(id); }
+    var telas = raiz.querySelectorAll('.demo-tela');
+    var SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+    var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    // Horários livres de mentira; os de hoje que já passaram somem.
+    var LIVRES = ['09:00', '09:30', '10:30', '11:00', '13:30', '14:00', '15:30', '16:00', '17:00', '18:30', '19:00', '19:30'];
+    var escolha = {};
+
+    function curto(d) { return SEMANA[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3); }
+    function livresDe(d, hoje) {
+      if (!hoje) return LIVRES.filter(function (h, i) { return i % 4 !== 1; });
+      var agora = new Date();
+      var limite = agora.getHours() * 60 + agora.getMinutes() + 30;
+      return LIVRES.filter(function (h) { var p = h.split(':'); return +p[0] * 60 + +p[1] >= limite; });
+    }
+    function passo(n, texto) { $('d-passo').innerHTML = '<b>' + n + '</b>' + texto; }
+    function mostrar(nome) {
+      telas.forEach(function (t) { t.hidden = t.getAttribute('data-tela') !== nome; t.scrollTop = 0; });
+    }
+    function rolarAte(el) {
+      var tela = el.closest('.demo-tela');
+      tela.scrollTo({ top: Math.max(0, el.offsetTop - 12), behavior: 'smooth' });
+    }
+    function marcar(grupo, botao) {
+      grupo.querySelectorAll('button').forEach(function (b) { b.classList.toggle('marcada', b === botao); });
+    }
+
+    function montarDias() {
+      var hoje = new Date();
+      var amanha = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 1);
+      var dias = $('d-dias');
+      dias.innerHTML = '';
+      [[hoje, 'Hoje · '], [amanha, 'Amanhã · ']].forEach(function (par, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = par[1] + curto(par[0]);
+        b.onclick = function () { escolherDia(par[0], i === 0, b); };
+        dias.appendChild(b);
+      });
+      // Se hoje já não tem horário, abre direto em amanhã.
+      var vaiHoje = livresDe(hoje, true).length > 0;
+      dias.children[vaiHoje ? 0 : 1].click();
+    }
+    function escolherDia(d, hoje, botao) {
+      marcar($('d-dias'), botao);
+      escolha.dia = d;
+      escolha.hora = null;
+      var horas = $('d-horas');
+      horas.innerHTML = '';
+      livresDe(d, hoje).forEach(function (h) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = h;
+        b.onclick = function () { escolherHora(h, b); };
+        horas.appendChild(b);
+      });
+      if (!horas.children.length) horas.innerHTML = '<span style="grid-column:1/-1;border:0">Hoje não tem mais horário</span>';
+      $('d-dica-hora').hidden = false;
+      fecharDados();
+    }
+    function escolherHora(h, botao) {
+      marcar($('d-horas'), botao);
+      escolha.hora = h;
+      $('d-dica-hora').hidden = true;
+      $('d-etapa-dados').classList.remove('apagada');
+      $('d-dados').hidden = false;
+      passo(3, 'Agora coloque seu nome');
+      rolarAte($('d-etapa-dados'));
+      validar();
+    }
+    function fecharDados() {
+      $('d-etapa-dados').classList.add('apagada');
+      $('d-dados').hidden = true;
+      if (escolha.servico) passo(2, 'Escolha o dia e o horário');
+    }
+    function validar() { $('d-confirmar').disabled = !(escolha.hora && $('d-nome').value.trim().length >= 2); }
+
+    $('d-marcar').onclick = function () {
+      mostrar('agendar');
+      passo(2, 'Escolha o serviço');
+    };
+    $('d-servicos').querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        marcar($('d-servicos'), b);
+        escolha.servico = b.getAttribute('data-nome');
+        escolha.preco = b.getAttribute('data-preco');
+        $('d-dica-servico').hidden = true;
+        $('d-etapa-horario').classList.remove('apagada');
+        if ($('d-horario').hidden) {
+          $('d-horario').hidden = false;
+          montarDias();
+          rolarAte($('d-etapa-horario'));
+        }
+        if (!escolha.hora) passo(2, 'Escolha o dia e o horário');
+      };
     });
+    $('d-nome').addEventListener('input', validar);
+    $('d-zap').addEventListener('input', function () {
+      var n = this.value.replace(/\D/g, '').slice(0, 11);
+      this.value = n.length > 2 ? '(' + n.slice(0, 2) + ') ' + (n.length > 7 ? n.slice(2, 7) + '-' + n.slice(7) : n.slice(2)) : n;
+    });
+    $('d-confirmar').onclick = function () {
+      var nome = $('d-nome').value.trim().split(/\s+/)[0];
+      nome = nome.charAt(0).toUpperCase() + nome.slice(1);
+      var d = escolha.dia;
+      $('d-titulo').textContent = 'Tá marcado, ' + nome + '.';
+      $('d-data').textContent = SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+      $('d-hora').textContent = escolha.hora;
+      $('d-resumo').textContent = escolha.servico + ' com Zé · ' + escolha.preco;
+      var p = escolha.hora.split(':');
+      $('d-zap-texto').textContent = '⏰ ' + nome + ', daqui a 1 hora é seu horário na Barbearia do Zé: ' +
+        escolha.servico + ' às ' + escolha.hora + '. Caso não possa ir, chama a gente.';
+      $('d-zap-hora').textContent = String(+p[0] - 1).padStart(2, '0') + ':' + p[1];
+      mostrar('marcado');
+      passo('✓', 'Pronto! Veja o lembrete');
+    };
+    $('d-sim').onclick = function () {
+      $('d-pergunta').hidden = true;
+      $('d-lembrete').hidden = false;
+      passo('✓', 'É isso que o seu cliente vê');
+    };
+
+    function recomecar() {
+      escolha = {};
+      raiz.querySelectorAll('.marcada').forEach(function (b) { b.classList.remove('marcada'); });
+      $('d-dica-servico').hidden = false;
+      $('d-etapa-horario').classList.add('apagada');
+      $('d-horario').hidden = true;
+      $('d-etapa-dados').classList.add('apagada');
+      $('d-dados').hidden = true;
+      $('d-nome').value = '';
+      $('d-zap').value = '';
+      $('d-confirmar').disabled = true;
+      $('d-pergunta').hidden = false;
+      $('d-lembrete').hidden = true;
+      mostrar('casa');
+      passo(1, 'Toque em Marcar horário');
+    }
+    $('d-recomecar').onclick = recomecar;
+    recomecar();
   })();
 </script>
 </body>
